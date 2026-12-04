@@ -5,8 +5,17 @@
 set nocompatible
 filetype off
 
+" Config lives under ~/.config/vim (Vim 9.1+ uses this when ~/.vim is absent).
+" Paths are relative to this file so a checkout still works from ~/.vim too.
+let s:vimhome = expand('<sfile>:p:h')
+
+if !isdirectory(expand('~/.local/state/vim'))
+	call mkdir(expand('~/.local/state/vim'), 'p')
+endif
+set viminfofile=~/.local/state/vim/viminfo
+
 " set the runtime path to include Vundle and initialize
-set rtp+=~/.vim/bundle/Vundle.vim
+execute 'set rtp+=' . fnameescape(s:vimhome . '/bundle/Vundle.vim')
 call vundle#begin()
 
 " let Vundle manage Vundle, required
@@ -37,7 +46,7 @@ filetype plugin indent on    " required
 
 
 "See if nerdtree is installed.  If not, probably nothing else is
-let nerd_readme=expand('~/.vim/bundle/nerdtree/README.markdown')
+let nerd_readme=s:vimhome . '/bundle/nerdtree/README.markdown'
 if !filereadable(nerd_readme)
 	echo "Installing Bundles"
 	:PluginInstall
